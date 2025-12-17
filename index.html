@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Video Downloader</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 60px auto;
+      background: #020617;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input, select {
+      background: #020617;
+      color: #fff;
+      border: 1px solid #334155;
+    }
+
+    button {
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #msg {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #38bdf8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🎬 Personal Video Downloader</h1>
+
+    <input id="url" type="text" placeholder="Paste video link here" />
+
+    <select id="quality">
+      <option value="best">Best Quality</option>
+      <option value="1080">1080p</option>
+      <option value="720">720p</option>
+      <option value="audio">MP3 (Audio Only)</option>
+    </select>
+
+    <button onclick="startDownload()">Download</button>
+
+    <div id="msg"></div>
+
+    <div class="footer">
+      For personal use only
+    </div>
+  </div>
+
+<script>
+function startDownload() {
+  const url = document.getElementById("url").value;
+  const quality = document.getElementById("quality").value;
+
+  if (!url) {
+    document.getElementById("msg").innerText = "❌ Please paste a video link";
+    return;
+  }
+
+  document.getElementById("msg").innerText = "⏳ Download started...";
+
+  fetch("/download", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      url: url,
+      quality: quality
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("msg").innerText = "✅ " + data.status;
+  })
+  .catch(() => {
+    document.getElementById("msg").innerText = "❌ Server error";
+  });
+}
+</script>
+
+</body>
+</html>
